@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CounterPro — 월 이용료 0원, 매장 PC 통합 관제·주문 솔루션</title>
+  <meta name="description" content="스크린야구·스크린 룸 매장을 위한 100% 내부망(LAN) 전용 통합 관제 및 룸 주문 프로그램. 월 구독료 없이 기존 PC에 1회성 영구 설치." />
+
+  <!-- 카카오톡 / SNS 공유 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://counterpro.kr/" />
+  <meta property="og:title" content="CounterPro — 매장 PC 통합 관제·주문 솔루션" />
+  <meta property="og:description" content="월 이용료 0원 · 100% 매장 내부망 전용. 카운터 PC 한 대로 전 룸 모니터링, 전원 관리, 룸 주문까지 한 번에." />
+  <meta property="og:image" content="https://counterpro.kr/assets/og-image.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="favicon.svg" alt="CounterPro" width="28" height="28" />
+        Counter<span>Pro</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">주요 기능</a>
+        <a href="#security">보안·독립성</a>
+        <a href="#pricing">요금 안내</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary btn-sm">무료 체험 문의</a>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge"><span class="badge-dot"></span>월 이용료 0원 · 100% 매장 내부망(LAN) 전용</div>
+        <h1>카운터 PC 한 대로<br />전 룸 관제와 주문을 <em>한 번에</em></h1>
+        <p>
+          매장 현장에서 직접 일하며 만든 독립형 PC 통합 관리 솔루션입니다.
+          기존 게임기·POS를 건드리지 않고, 방마다 뛰어다니던 카운터 업무를 한 화면에서 해결하세요.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">1개월 무료 체험 신청</a>
+          <a href="#pricing" class="btn btn-outline">요금 및 구성 보기</a>
+        </div>
+        <div class="hero-highlights">
+          <span>외부 서버 전송 0%</span>
+          <span>기존 PC 그대로 활용</span>
+          <span>약정·구독료 없음</span>
+        </div>
+      </div>
+
+      <!-- 우측 대시보드 프리뷰 (유튜브 시연 영상 준비 시 아래 주석 해제 후 교체 가능) -->
+      <div class="demo-card">
+        <div class="demo-topbar">
+          <div class="demo-dots"><i></i><i></i><i></i></div>
+          <span>CounterPro Monitor — 4개 룸 실시간 관제</span>
+          <span style="color:#34d399;">● LAN 연결됨</span>
+        </div>
+
+        <!--
+        [시연 영상 넣는 법]
+        유튜브에 30초 시연 영상을 '일부공개'로 올린 뒤,
+        아래 div.demo-grid 대신 이 video-wrap 주석을 풀고 VIDEO_ID를 교체하세요.
+
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+        </div>
+        -->
+
+        <div class="demo-grid">
+          <div class="room-tile active">
+            <div class="room-head">
+              <span>1번방</span>
+              <span class="status-pill status-live">경기 중</span>
+            </div>
+            <div class="room-meta">1:1 9이닝 · 예상 종료 22:40<br/>GPU 62% · 58℃</div>
+          </div>
+          <div class="room-tile">
+            <div class="room-head">
+              <span>2번방</span>
+              <span class="status-pill status-warn">공 없음 알림</span>
+            </div>
+            <div class="room-meta">음성 알림: "2번방 공 없음"<br/>원격 터치 조작 대기</div>
+          </div>
+          <div class="room-tile active">
+            <div class="room-head">
+              <span>3번방</span>
+              <span class="status-pill status-live">연습 중</span>
+            </div>
+            <div class="room-meta">예상 종료 21:55<br/>주문 접수: 콜라 2, 맥주 1</div>
+          </div>
+          <div class="room-tile">
+            <div class="room-head">
+              <span>4번방</span>
+              <span class="status-pill status-idle">대기 중</span>
+            </div>
+            <div class="room-meta">프로젝터 대기 · PC 정상<br/>WOL 전원 제어 가능</div>
+          </div>
+        </div>
+        <div class="demo-footer">
+          <span>전체 영업 시작 / 종료 원클릭</span>
+          <span>터치 모드 ON (커서 숨김)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주요 기능 (독립 2종 프로그램) -->
+  <section id="features" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Core Modules</div>
+        <h2>필요한 프로그램만 골라 도입할 수 있습니다</h2>
+        <p>관제 프로그램과 주문 프로그램이 각각 독립되어 있어 단품 도입과 패키지 통합 운영 모두 가능합니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">🖥️</div>
+          <h3>CounterPro 관제 (Monitor)</h3>
+          <p>카운터에서 모든 룸의 화면과 기기 상태를 CCTV처럼 실시간으로 확인하고 원격 제어합니다.</p>
+          <ul class="feature-list">
+            <li><strong>2×2 실시간 통합 화면:</strong> 앱 내부 렌더링 및 GPU 스트림 지원</li>
+            <li><strong>터치 모드 원격 조작:</strong> 클릭 후 커서 자동 숨김으로 손님 방해 없음</li>
+            <li><strong>원클릭 영업 시작·종료:</strong> WOL 전원 켜기·프로젝터 제어·게임 자동 실행</li>
+            <li><strong>게임 상태 &amp; 예상 종료 시각:</strong> 현재 진행 단계와 예상 종료 시각 표시</li>
+            <li><strong>음성 오류 알림:</strong> "1번방 공 없음" 등 이상 징후 즉시 팝업·음성 안내</li>
+            <li><strong>이용 타임라인 &amp; 달력:</strong> 일별·월별 룸 가동률 및 기기 온도·부하 모니터링</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛎️</div>
+          <h3>CounterPro 주문 (Order)</h3>
+          <p>비싼 태블릿 렌탈·월 약정 없이, 룸에 이미 설치된 게임 키오스크 PC로 고객 주문을 받습니다.</p>
+          <ul class="feature-list">
+            <li><strong>룸 PC 주문 오버레이:</strong> 별도 태블릿 구매·충전 관리 불필요</li>
+            <li><strong>카운터 실시간 알림:</strong> 주문 접수 시 카운터 PC로 즉시 팝업 및 알림음</li>
+            <li><strong>매장 맞춤 메뉴판:</strong> 음료·주류·안주 메뉴 및 가격 자유롭게 구성</li>
+            <li><strong>관제 프로그램 연동:</strong> 관제 상단 [주문 접수] 버튼으로 원클릭 전환</li>
+            <li><strong>월 구독료 0원:</strong> 테이블오더 5~6개월 치 비용으로 영구 사용</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 보안 및 독립성 -->
+  <section id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Security &amp; Reliability</div>
+        <h2>사장님이 가장 걱정하시는 부분부터 해결했습니다</h2>
+        <p>외부 통신 차단과 비침습 설계로 매장 영업에 지장을 주지 않습니다.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>100% 매장 내부망(LAN) 전용</h3>
+          <p>외부 서버와 일체 통신하지 않습니다. 매장 매출, 게임 기록, 고객 정보가 밖으로 새어나갈 구조 자체가 없습니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧩</div>
+          <h3>기존 시스템 비변조 독립 구동</h3>
+          <p>본사 게임기·POS 파일이나 보안 프로그램을 전혀 건드리지 않으며, 윈도우 기본 기능과 읽기 전용 방식으로만 동작합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>직접 방문 세팅 &amp; 원격 지원</h3>
+          <p>개발자가 직접 1~2회 방문해 고정 IP·방화벽·WOL까지 깔끔하게 세팅해 드리며, 설치 후 3개월간 무상 원격 지원합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요금 안내 -->
+  <section id="pricing" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Transparent Pricing</div>
+        <h2>매달 나가는 고정비 없이, 1회성 영구 설치</h2>
+        <p>4룸 + 카운터 PC 1대 매장 기준 투명한 정찰 견적입니다.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">단품 도입 (관제 또는 주문 택1)</div>
+          <div class="price-desc">관제 프로그램 또는 주문 프로그램 중 필요한 1종만 도입</div>
+          <div class="price-amount">390,000<small>원</small></div>
+          <div class="price-sub">월 이용료 0원 · 1회성 영구 설치</div>
+          <ul class="feature-list">
+            <li>카운터 PC 1식 셋업 (150,000원)</li>
+            <li>룸 PC 4대 셋업 (대당 40,000원)</li>
+            <li>현장 방문 설치 및 내부망 세팅 (80,000원)</li>
+            <li>설치 후 3개월 무상 원격 A/S</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">단품 도입 문의</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-tag">10만 원 패키지 할인</div>
+          <div class="price-name">통합 패키지 (관제 + 주문)</div>
+          <div class="price-desc">카운터 관제와 룸 주문 시스템을 한 번에 구축</div>
+          <div class="price-amount">600,000<small>원</small></div>
+          <div class="price-sub">월 이용료 0원 · 정가 700,000원 → 10만 원 할인</div>
+          <ul class="feature-list">
+            <li>관제 프로그램 풀셋업 (카운터 1 + 룸 4대)</li>
+            <li>주문 프로그램 풀셋업 (카운터 1 + 룸 4대)</li>
+            <li>현장 방문(1~2회) 네트워크·WOL·방화벽 세팅</li>
+            <li>설치 후 3개월 무상 원격 A/S 및 사용법 안내</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">통합 패키지 문의</a>
+        </div>
+      </div>
+
+      <p class="pricing-note">
+        * 룸 수량이 4대와 다른 매장은 룸 1대당 단가(관제 4만 원 / 주문 4만 원) 기준으로 합리적으로 조정됩니다.<br />
+        * 수도권 매장 대상 <strong>1개월 무료 체험 후 도입 결정</strong> 프로모션을 진행 중입니다. (비용 처리용 원천징수 서류 제공)
+      </p>
+    </div>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">FAQ</div>
+        <h2>자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>기존 게임 프로그램이나 POS와 충돌하지 않나요?</summary>
+          <p>본사 게임 프로그램이나 POS, 보안 솔루션을 전혀 변조하지 않고 윈도우 OS 기본 기능과 로컬 로그 읽기 전용 방식으로 독립 구동됩니다. 현재 실제 영업 중인 매장에서 매일 안정적으로 사용 중입니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>정말 매달 나가는 구독료나 약정이 없나요?</summary>
+          <p>네, 없습니다. 초기 설치비 1회 결제 후 영구적으로 사용하실 수 있으며, 외부 서버를 거치지 않으므로 매달 서버 유지비가 발생하지 않습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>무료 체험을 해보고 마음에 안 들면 어떻게 하나요?</summary>
+          <p>1개월 무료 체험 기간 동안 사용해 보시고 도입하지 않기로 결정하시면, 비용 청구 없이 원격으로 프로그램을 깔끔하게 삭제하고 기존 설정으로 원복해 드립니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>세무 비용 처리는 어떻게 하나요?</summary>
+          <p>개인 개발자 일회성 용역 계약서와 함께 비용 처리(기타소득 또는 사업소득 원천징수 신고)에 필요한 신분증·통장 사본을 제공해 드립니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문의 섹션 -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <div class="contact-box">
+        <h2>실제 매장에서 돌아가는 30초 시연 영상부터 받아보세요</h2>
+        <p>
+          부담 없는 시연 영상 확인부터 1개월 무료 체험 상담까지 편하게 연락 주세요.<br />
+          개발자 안재형이 직접 안내해 드립니다.
+        </p>
+        <div class="contact-methods">
+          <!-- TODO: 아래 전화번호, 이메일, 카카오톡 오픈채팅 주소를 본인 정보로 수정하세요 -->
+          <a href="tel:010-0000-0000" class="btn btn-primary">📞 010-0000-0000</a>
+          <a href="mailto:contact@counterpro.kr" class="btn btn-outline">✉️ contact@counterpro.kr</a>
+          <a href="https://open.kakao.com/" target="_blank" rel="noopener" class="btn btn-outline">💬 카카오톡 오픈채팅 문의</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>CounterPro</strong> | 개발·문의: 안재형 | 도메인: counterpro.kr</div>
+      <div class="disclaimer">
+        ※ 본 솔루션은 개인 개발자가 독자적으로 개발한 매장 PC 관리 도구이며, ㈜지앤디씨(스트라이크존) 등 특정 프랜차이즈 본사와 무관합니다.
+      </div>
+      <div>© 2026 CounterPro. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
