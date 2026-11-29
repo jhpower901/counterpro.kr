@@ -60,7 +60,8 @@ header {
   letter-spacing: -0.02em;
 }
 
-.brand span { color: var(--accent-bright); }
+/* The wordmark is one flex item, so the gap above stays between icon and text only. */
+.brand-name span { color: var(--accent-bright); }
 
 .nav-links {
   display: flex;
