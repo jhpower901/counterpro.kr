@@ -3,7 +3,7 @@
 ## 1. 콘텐츠 업데이트 참고
 - **연락처**: `index.html`, `cases.html`에 반영 완료 (`010-4823-3099` / `cs@counterpro.kr`)
 - **시연 영상 (선택)**: 유튜브에 30초 시연 영상을 '일부공개'로 올린 뒤 `index.html`의 `YOUR_VIDEO_ID` 주석을 해제해 연결
-- **가맹 매장 현장 사진**: 사진 준비 후 `assets/cases/store-a-counter.jpg`, `assets/cases/store-a-room.jpg` 경로에 추가하고 `cases.html`의 `<img>` 주석을 해제해 교체
+- **가맹 매장 현장 사진**: 사진 준비 후 `assets/cases/store-a-counter.jpg`, `assets/cases/store-a-mobile-vpn.jpg`, `assets/cases/store-a-room.jpg` 경로에 추가하고 `cases.html`의 `<img>` 주석을 해제해 교체
 
 ## 2. GitHub Pages 배포 순서
 1. 변경 파일(`index.html`, `cases.html`, `styles.css`, `CNAME`, `favicon.svg`, `assets/` 등)을 `main` 브랜치에 커밋 후 푸시
