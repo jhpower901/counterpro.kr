@@ -63,57 +63,25 @@
         </div>
       </div>
 
-      <!-- 우측 대시보드 프리뷰 (유튜브 시연 영상 준비 시 아래 주석 해제 후 교체 가능) -->
+      <!-- 우측 소개 영상: 실제 매장 화면 캡처로 만든 26초 반복 영상 (소리 없음).
+           영상을 바꾸려면 assets/demo/ 의 두 파일을 같은 이름으로 교체 (DEPLOY.md 참고) -->
       <div class="demo-card">
         <div class="demo-topbar">
           <div class="demo-dots"><i></i><i></i><i></i></div>
-          <span>CounterPro Monitor — 4개 룸 실시간 관제</span>
+          <span>CounterPro — 실제 매장 화면</span>
           <span style="color:#34d399;">● LAN 연결됨</span>
         </div>
 
-        <!--
-        [시연 영상 넣는 법]
-        유튜브에 30초 시연 영상을 '일부공개'로 올린 뒤,
-        아래 div.demo-grid 대신 이 video-wrap 주석을 풀고 VIDEO_ID를 교체하세요.
-
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+        <div class="video-wrap hero-video">
+          <video id="heroVideo" src="assets/demo/counterpro-demo.mp4" poster="assets/demo/counterpro-demo-poster.jpg"
+                 width="1280" height="720" autoplay muted loop playsinline
+                 aria-label="CounterPro 소개 영상(소리 없음): 카운터 관제 화면, 휴대폰으로 룸 확인과 PC 원격 제어, 룸 주문 화면"></video>
+          <button type="button" class="video-toggle" id="heroVideoToggle" aria-label="영상 일시정지">❚❚</button>
         </div>
-        -->
 
-        <div class="demo-grid">
-          <div class="room-tile active">
-            <div class="room-head">
-              <span>1번방</span>
-              <span class="status-pill status-live">경기 중</span>
-            </div>
-            <div class="room-meta">1:1 9이닝 · 예상 종료 22:40<br/>GPU 62% · 58℃</div>
-          </div>
-          <div class="room-tile">
-            <div class="room-head">
-              <span>2번방</span>
-              <span class="status-pill status-warn">공 없음 알림</span>
-            </div>
-            <div class="room-meta">음성 알림: "2번방 공 없음"<br/>원격 터치 조작 대기</div>
-          </div>
-          <div class="room-tile active">
-            <div class="room-head">
-              <span>3번방</span>
-              <span class="status-pill status-live">연습 중</span>
-            </div>
-            <div class="room-meta">예상 종료 21:55<br/>주문 접수: 콜라 2, 맥주 1</div>
-          </div>
-          <div class="room-tile">
-            <div class="room-head">
-              <span>4번방</span>
-              <span class="status-pill status-idle">대기 중</span>
-            </div>
-            <div class="room-meta">프로젝터 대기 · PC 정상<br/>WOL 전원 제어 가능</div>
-          </div>
-        </div>
         <div class="demo-footer">
-          <span>전체 영업 시작 / 종료 원클릭</span>
-          <span>터치 모드 ON (커서 숨김)</span>
+          <span>관제 · 휴대폰 · 주문 화면</span>
+          <span>게임 화면 블러 처리</span>
         </div>
       </div>
     </div>
@@ -380,6 +348,36 @@
       dialog.addEventListener('click', function (e) {
         if (e.target === dialog) dialog.close();
       });
+    })();
+
+    // 히어로 소개 영상: 일시정지/재생 버튼, '동작 줄이기' 설정이면 자동 재생 안 함
+    (function () {
+      var video = document.getElementById('heroVideo');
+      var toggle = document.getElementById('heroVideoToggle');
+      if (!video || !toggle) return;
+
+      function sync() {
+        var paused = video.paused;
+        toggle.textContent = paused ? '▶' : '❚❚';
+        toggle.setAttribute('aria-label', paused ? '영상 재생' : '영상 일시정지');
+      }
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.removeAttribute('autoplay');
+        video.pause();
+      }
+
+      toggle.addEventListener('click', function () {
+        if (video.paused) {
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      sync();
     })();
   </script>
 
