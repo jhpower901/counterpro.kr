@@ -774,6 +774,22 @@ dialog.shot-lightbox::backdrop {
   object-fit: cover;
 }
 
+/* Real-store case videos: 16:9, edge to edge */
+.evidence-frame.evidence-video {
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  background: #05090f;
+}
+
+.evidence-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .evidence-placeholder-icon {
   font-size: 1.8rem;
   opacity: 0.85;
@@ -798,6 +814,12 @@ dialog.shot-lightbox::backdrop {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+}
+
+.evidence-note {
+  margin: 12px 2px 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
 .store-cta-strip {
