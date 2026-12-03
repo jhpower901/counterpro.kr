@@ -54,14 +54,15 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
-/* The wordmark is one flex item, so the gap above stays between icon and text only. */
-.brand-name span { color: var(--accent-bright); }
+/* Logotype: outlined Paperlogy Bold, Counter's C is the "Live C" (ring + cyan dot). Source: brand kit. */
+.brand img {
+  display: block;
+  height: 21px;
+  width: auto;
+}
 
 .nav-links {
   display: flex;
@@ -1099,20 +1100,19 @@ details.faq-item p {
 }
 
 .biz-card-logo {
-  width: 68px;
-  height: 68px;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
   display: block;
 }
 
-.biz-card-wordmark {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-
-.biz-card-wordmark span {
-  color: var(--accent-bright);
+.biz-card-tagline {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #8a93a3;
+  line-height: 1.7;
+  text-align: center;
 }
 
 .biz-card-divider {

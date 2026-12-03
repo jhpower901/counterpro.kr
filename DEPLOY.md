@@ -3,10 +3,11 @@
 ## 1. 콘텐츠 업데이트 참고
 - **연락처**: `index.html`, `cases.html`에 반영 완료 (`010-4823-3099` / `cs@counterpro.kr`)
 - **첫 화면 소개 영상**: `assets/demo/counterpro-demo.mp4`(소리 없이 자동 반복 재생)와 첫 장면 사진 `assets/demo/counterpro-demo-poster.jpg`. 지금 영상은 실제 매장 스크린샷 4장(게임 화면 블러)으로 만든 26초짜리. 실제 녹화본으로 바꿀 때는 같은 이름으로 두 파일만 교체 — H.264 MP4, 16:9(1280x720 권장), 10 MB 이하, 게임 화면은 흐리게 처리
+- **로고·파비콘·공유 이미지**: `assets/brand/`(글자 로고 `counterpro-logo-on-dark.svg`, 공유 이미지 `og-image-1200x630.jpg`)와 루트의 `favicon.svg`·`favicon.ico`·`apple-touch-icon.png`. 원본·만드는 스크립트는 관제 앱 저장소 `docs/sales-prep/brand-kit/`(명함과 같은 글자 로고, Paperlogy Bold 윤곽선). 공유 이미지를 바꾸면 파일 이름도 바꿔야 카카오톡·페이스북이 옛 그림을 다시 쓰지 않음 — 이미 공유된 링크는 카카오 개발자 사이트의 "공유 디버거"에서 캐시 초기화
 - **가맹 매장 현장 사진**: 사진 준비 후 `assets/cases/store-a-counter.jpg`, `assets/cases/store-a-mobile-vpn.jpg`, `assets/cases/store-a-room.jpg` 경로에 추가하고 `cases.html`의 `<img>` 주석을 해제해 교체
 
 ## 2. GitHub Pages 배포 순서
-1. 변경 파일(`index.html`, `cases.html`, `styles.css`, `CNAME`, `favicon.svg`, `assets/` 등)을 `main` 브랜치에 커밋 후 푸시
+1. 변경 파일(`index.html`, `cases.html`, `styles.css`, `CNAME`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/` 등)을 `main` 브랜치에 커밋 후 푸시
 2. 저장소 `Settings` → `Pages` → Source: `Deploy from a branch` → `main` / `/ (root)` 확인
 3. `Custom domain`에 `counterpro.kr` 및 `Enforce HTTPS` 확인
 
