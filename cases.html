@@ -102,14 +102,16 @@
         <!--
         [현장 영상] assets/cases/ 의 store-a-*.mp4 (H.264 1280x720, 소리 없음, 메타데이터 없음)와
         같은 이름의 첫 장면 사진 .jpg. 영상 속 게임 화면·매장 식별 정보는 흐리게 처리했습니다.
-        화면에 보이면 소리 없이 자동 재생(반복)하고, 벗어나면 멈춥니다 — 맨 아래 스크립트.
+        재생은 첫 화면 영상과 같은 assets/js/videos.js — 보이면 소리 없이 자동 재생(반복), 벗어나면 멈춤,
+        오른쪽 위 버튼이나 영상을 누르면 일시정지/재생.
         -->
         <div class="evidence-grid">
           <figure class="evidence-slot">
             <div class="evidence-frame evidence-video">
               <video src="assets/cases/store-a-counter.mp4" poster="assets/cases/store-a-counter.jpg"
-                     width="1280" height="720" muted loop playsinline controls preload="none" data-autoplay-visible
+                     width="1280" height="720" muted loop playsinline preload="metadata" data-autoplay
                      aria-label="카운터 통합 관제 실제 구동 영상(소리 없음): 4개 룸 화면을 한눈에 보다가 2번방을 크게 열어 손님 화면을 원격 조작"></video>
+              <button type="button" class="video-toggle" aria-label="영상 재생">▶</button>
             </div>
             <figcaption class="evidence-caption">
               <span>카운터 통합 관제 화면</span>
@@ -120,8 +122,9 @@
           <figure class="evidence-slot">
             <div class="evidence-frame evidence-video">
               <video src="assets/cases/store-a-mobile-vpn.mp4" poster="assets/cases/store-a-mobile-vpn.jpg"
-                     width="1280" height="720" muted loop playsinline controls preload="none" data-autoplay-visible
+                     width="1280" height="720" muted loop playsinline preload="metadata" data-autoplay
                      aria-label="VPN 모바일 원격 관제·제어 실제 구동 영상(소리 없음): 태블릿으로 룸 현황·영업장 관리·기록을 보고 룸 화면을 원격 조작"></video>
+              <button type="button" class="video-toggle" aria-label="영상 재생">▶</button>
             </div>
             <figcaption class="evidence-caption">
               <span>VPN 모바일 원격 관제·제어</span>
@@ -132,8 +135,9 @@
           <figure class="evidence-slot">
             <div class="evidence-frame evidence-video">
               <video src="assets/cases/store-a-room.mp4" poster="assets/cases/store-a-room.jpg"
-                     width="1280" height="720" muted loop playsinline controls preload="none" data-autoplay-visible
+                     width="1280" height="720" muted loop playsinline preload="metadata" data-autoplay
                      aria-label="룸 키오스크 주문 실제 구동 영상(소리 없음): 룸 PC 터치 화면에서 메뉴를 담아 주문하고 주문 내역을 확인"></video>
+              <button type="button" class="video-toggle" aria-label="영상 재생">▶</button>
             </div>
             <figcaption class="evidence-caption">
               <span>룸 키오스크 주문 화면</span>
@@ -326,35 +330,8 @@
     </div>
   </footer>
 
-  <script>
-    // Case videos: play (muted, looping) while on screen, pause when scrolled away.
-    // A video the visitor paused stays paused; reduced-motion visitors start it themselves.
-    (function () {
-      var vids = document.querySelectorAll('video[data-autoplay-visible]');
-      if (!vids.length || !('IntersectionObserver' in window)) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) {
-            if (v.dataset.userPaused) return;
-            var p = v.play();
-            if (p && p.catch) p.catch(function () {});
-          } else if (!v.paused) {
-            v.dataset.autoPaused = '1';
-            v.pause();
-          }
-        });
-      }, { threshold: 0.5 });
-      Array.prototype.forEach.call(vids, function (v) {
-        v.addEventListener('pause', function () {
-          if (v.dataset.autoPaused) { delete v.dataset.autoPaused; } else { v.dataset.userPaused = '1'; }
-        });
-        v.addEventListener('play', function () { delete v.dataset.userPaused; });
-        io.observe(v);
-      });
-    })();
-  </script>
+  <!-- 영상 재생(첫 화면·사례 페이지 공통): 보이면 자동 재생, 벗어나면 멈춤, 버튼·영상 누르면 일시정지/재생 -->
+  <script src="assets/js/videos.js"></script>
 
 </body>
 </html>

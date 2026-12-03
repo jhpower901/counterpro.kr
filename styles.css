@@ -340,6 +340,17 @@ header {
   outline-offset: 2px;
 }
 
+/* Same player on every page (assets/js/videos.js): tap the picture to pause / play;
+   a paused video shows its button clearly */
+video[data-autoplay] {
+  cursor: pointer;
+}
+
+.video-toggle.is-paused {
+  opacity: 1;
+  border-color: var(--border-accent);
+}
+
 /* Sub-page Hero */
 .page-hero {
   padding: 64px 0 44px;

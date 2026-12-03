@@ -78,10 +78,10 @@
         </div>
 
         <div class="video-wrap hero-video">
-          <video id="heroVideo" src="assets/demo/counterpro-demo.mp4" poster="assets/demo/counterpro-demo-poster.jpg"
-                 width="1280" height="720" autoplay muted loop playsinline
+          <video src="assets/demo/counterpro-demo.mp4" poster="assets/demo/counterpro-demo-poster.jpg"
+                 width="1280" height="720" autoplay muted loop playsinline preload="auto" data-autoplay
                  aria-label="CounterPro 소개 영상(소리 없음): 카운터 관제 화면, 휴대폰으로 룸 확인과 PC 원격 제어, 룸 주문 화면"></video>
-          <button type="button" class="video-toggle" id="heroVideoToggle" aria-label="영상 일시정지">❚❚</button>
+          <button type="button" class="video-toggle" aria-label="영상 일시정지">❚❚</button>
         </div>
 
         <div class="demo-footer">
@@ -335,37 +335,9 @@
         if (e.target === dialog) dialog.close();
       });
     })();
-
-    // 히어로 소개 영상: 일시정지/재생 버튼, '동작 줄이기' 설정이면 자동 재생 안 함
-    (function () {
-      var video = document.getElementById('heroVideo');
-      var toggle = document.getElementById('heroVideoToggle');
-      if (!video || !toggle) return;
-
-      function sync() {
-        var paused = video.paused;
-        toggle.textContent = paused ? '▶' : '❚❚';
-        toggle.setAttribute('aria-label', paused ? '영상 재생' : '영상 일시정지');
-      }
-
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        video.removeAttribute('autoplay');
-        video.pause();
-      }
-
-      toggle.addEventListener('click', function () {
-        if (video.paused) {
-          var p = video.play();
-          if (p && p.catch) p.catch(function () {});
-        } else {
-          video.pause();
-        }
-      });
-      video.addEventListener('play', sync);
-      video.addEventListener('pause', sync);
-      sync();
-    })();
   </script>
+  <!-- 영상 재생(첫 화면·사례 페이지 공통): 보이면 자동 재생, 벗어나면 멈춤, 버튼·영상 누르면 일시정지/재생 -->
+  <script src="assets/js/videos.js"></script>
 
 </body>
 </html>
