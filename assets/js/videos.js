@@ -3,7 +3,8 @@
 //   - 오른쪽 위 버튼 또는 영상을 눌러 일시정지/재생 — 방문자가 멈춘 영상은 다시 눌러야 재생
 //   - '동작 줄이기' 설정이면 자동 재생하지 않음(버튼으로 재생)
 // 마크업: <div class="video-wrap|evidence-frame ..."><video data-autoplay muted loop playsinline ...></video>
-//         <button type="button" class="video-toggle" aria-label="영상 일시정지">❚❚</button></div>
+//         <button type="button" class="video-toggle" aria-label="영상 일시정지"></button></div>
+//   버튼 그림(일시정지 두 줄 / 재생 세모)은 styles.css가 .is-paused로 그립니다 — 글자 기호를 쓰지 않음.
 (function () {
   var videos = document.querySelectorAll('video[data-autoplay]');
   if (!videos.length) return;
@@ -25,14 +26,13 @@
     function sync() {
       if (!toggle) return;
       var paused = video.paused;
-      toggle.textContent = paused ? '▶' : '❚❚';
       toggle.setAttribute('aria-label', paused ? '영상 재생' : '영상 일시정지');
       toggle.classList.toggle('is-paused', paused);
     }
 
     function play() {
       var p = video.play();
-      if (p && p.catch) p.catch(function () { sync(); });   // blocked (e.g. power saving): button shows ▶
+      if (p && p.catch) p.catch(function () { sync(); });   // blocked (e.g. power saving): button shows play
     }
 
     function stopForNow() {        // off screen: pause, and play again when it comes back
